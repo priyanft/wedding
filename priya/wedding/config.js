@@ -27,7 +27,7 @@ window.WEDDING = {
 
   story: [
     { when: "THE BEGINNING", title: "Where It All Began", text: "A little conversation turned into endless chats, friendship turned into love, and somehow, we became each other's forever.", photo: "photos/s2021.jpg" },
-    { when: "TOGETHER",      title: "A Beautiful Journey of Us", text: "A Beautiful JoFrom crazy adventures to little moments, from trying new things to making countless memories, we laughed, explored, enjoyed every bit and made every moment ours.urney of Us", photo: "photos/s-sofa.jpg" },
+    { when: "TOGETHER",      title: "A Beautiful Journey of Us", text: "From crazy adventures to little moments, from trying new things to making countless memories, we laughed, explored, enjoyed every bit and made every moment ours.", photo: "photos/s-together.jpg" },
     { when: "FOREVER",       title: "26 March 2026 – Our Forever Begins", text: "One date, one promise and two hearts choosing each other for a lifetime. What started as a beautiful friendship is now our forever. And this is just the beginning!", photo: "photos/g3.jpg" },
   ],
 
