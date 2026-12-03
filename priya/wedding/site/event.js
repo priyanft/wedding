@@ -7,13 +7,13 @@
   const slug = document.body.dataset.event;
   const i = W.events.findIndex(e => e.slug === slug);
   const E = W.events[i];
-  const couple = `${W.bride} & ${W.groom}`;
+  const couple = `${W.groom} & ${W.bride}`;
   document.title = `${E.name} · ${couple}`;
   document.body.classList.add("t-" + slug);
 
   // ── Page content ────────────────────────────────────────
   const start = new Date(E.start), end = new Date(start.getTime() + (E.hours || 3) * 36e5);
-  const art = `<figure class="art art-${slug}"><img src="${E.art}" alt="${W.bride} and ${W.groom} at the ${E.name}"><span class="shine"></span></figure>`;
+  const art = `<figure class="art art-${slug}"><img src="${E.art}" alt="${W.groom} and ${W.bride} at the ${E.name}"><span class="shine"></span></figure>`;
 
   const others = W.events.filter(e => e !== E);
 
@@ -54,11 +54,11 @@
             <h3>${x.title}</h3><p>${x.text}</p></article>`).join("")}</div>
       </section>
 
-      <section class="ev-dress reveal">
+      ${E.dress ? `<section class="ev-dress reveal">
         <h2>Dress code</h2>
         <p class="dress">${E.dress}</p>
         <div class="swatches">${E.palette.map(c => `<i style="background:${c}" title="${c}"></i>`).join("")}</div>
-      </section>
+      </section>` : ""}
 
       <section class="ev-actions reveal">
         <a class="btn" href="${Celebrate.gcal(E, W)}" target="_blank" rel="noopener">Add to Calendar</a>

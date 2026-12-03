@@ -143,6 +143,7 @@ h2 {
 .gallery-track { display: flex; align-items: center; gap: 2rem; height: 100vh; padding: 0 8vw; width: max-content; }
 .gallery-title { margin: 0 4vw 0 0; }
 .gallery-track figure { height: 70vh; aspect-ratio: 3/4; overflow: hidden; flex: none; }
+.gallery-track figure.wide { aspect-ratio: 3/2; }
 .gallery-track figure:nth-child(odd) { transform: translateY(5vh); }
 .gallery-track img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); }
 @media (max-width: 720px) { .gallery-track figure { height: 55vh; } }

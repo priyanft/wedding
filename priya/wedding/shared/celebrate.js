@@ -56,10 +56,10 @@
   const gcal = (E, W) => {
     const start = new Date(E.start), end = new Date(start.getTime() + (E.hours || 3) * 36e5);
     return "https://calendar.google.com/calendar/render?action=TEMPLATE" +
-      `&text=${encodeURIComponent(`${E.name} · ${W.bride} & ${W.groom}`)}` +
+      `&text=${encodeURIComponent(`${E.name} · ${W.groom} & ${W.bride}`)}` +
       `&dates=${stamp(start)}/${stamp(end)}` +
       `&location=${encodeURIComponent(`${E.place}, ${W.venue.address}`)}` +
-      `&details=${encodeURIComponent(`${E.tagline}\nDress code: ${E.dress}`)}`;
+      `&details=${encodeURIComponent(`${E.tagline}${E.dress ? `\nDress code: ${E.dress}` : ""}`)}`;
   };
 
   window.Celebrate = { decor, mandala, diyas, gcal };

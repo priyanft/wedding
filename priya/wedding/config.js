@@ -4,7 +4,7 @@
 window.WEDDING = {
   bride: "Priya",
   groom: "Devang",
-  hashtag: "#PriyaWedsDevang",
+  hashtag: "#DevangWedsPriya",
   intro: "Together with their families",
   invite: "joyfully invite you to celebrate their wedding",
 
@@ -18,13 +18,17 @@ window.WEDDING = {
   photos: {
     hero: "photos/hero.jpg",
     // only photos not already shown in the hero or Our Story
-    gallery: ["photos/g1.jpg", "photos/m-bridge.jpg", "photos/g2.jpg"],
+    gallery: [
+      "photos/g1.jpg", "photos/moment-1.jpg", "photos/m-bridge.jpg", "photos/moment-2.jpg",
+      "photos/moment-3.jpg", "photos/g2.jpg", "photos/moment-4.jpg", "photos/moment-5.jpg",
+      "photos/moment-6.jpg",
+    ],
   },
 
   story: [
-    { when: "THE BEGINNING", title: "Where It All Began", text: "Sunshine, a long drive and two smiles. That's where our story started.", photo: "photos/s2021.jpg" },
-    { when: "TOGETHER",      title: "Every Little Moment", text: "In laughter and in quiet moments, we found our favourite person.", photo: "photos/s-sofa.jpg" },
-    { when: "FOREVER",       title: "Forever Begins", text: "And now, we'd love for you to be there as we begin our forever.", photo: "photos/g3.jpg" },
+    { when: "THE BEGINNING", title: "Where It All Began", text: "A little conversation turned into endless chats, friendship turned into love, and somehow, we became each other's forever.", photo: "photos/s2021.jpg" },
+    { when: "TOGETHER",      title: "A Beautiful Journey of Us", text: "A Beautiful JoFrom crazy adventures to little moments, from trying new things to making countless memories, we laughed, explored, enjoyed every bit and made every moment ours.urney of Us", photo: "photos/s-sofa.jpg" },
+    { when: "FOREVER",       title: "26 March 2026 – Our Forever Begins", text: "One date, one promise and two hearts choosing each other for a lifetime. What started as a beautiful friendship is now our forever. And this is just the beginning!", photo: "photos/g3.jpg" },
   ],
 
   // Each event gets its own themed page (haldi.html, sangeet.html, wedding.html).
@@ -65,7 +69,6 @@ window.WEDDING = {
       name: "Wedding", slug: "wedding", page: "wedding.html", art: "site/art/wedding.jpg",
       when: "12 Dec 2026", time: "7:00 PM", start: "2026-12-12T19:00:00+05:30", hours: 5,
       place: "Raghav Farm & Party Plot",
-      dress: "Traditional: reds, golds & ivory",
       palette: ["#7A0F1E", "#B3132B", "#C9A35B", "#F0D79C", "#F7EFE4"],
       tagline: "Under the mandap, with all of you beside us",
       about: "The moment everything has led to. Join us for the baraat, the varmala and the seven pheras as we promise each other forever, followed by dinner under the stars.",

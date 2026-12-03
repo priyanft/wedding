@@ -5,9 +5,9 @@
   gsap.registerPlugin(ScrollTrigger);
 
   // ── Fill content from config ─────────────────────────────
-  document.title = `${W.bride} & ${W.groom} · Wedding Invitation`;
+  document.title = `${W.groom} & ${W.bride} · Wedding Invitation`;
   document.querySelectorAll("[data-k]").forEach(el => (el.textContent = W[el.dataset.k] || ""));
-  document.querySelectorAll("[data-monogram]").forEach(el => (el.textContent = W.bride[0] + W.groom[0]));
+  document.querySelectorAll("[data-monogram]").forEach(el => (el.textContent = W.groom[0] + W.bride[0]));
 
   // Images fall back to a placeholder until real photos are added
   const img = (src, alt = "") => {
@@ -18,7 +18,7 @@
     return i;
   };
   const heroImg = $(".hero-bg img");
-  heroImg.replaceWith(img(W.photos.hero, `${W.bride} and ${W.groom}`));
+  heroImg.replaceWith(img(W.photos.hero, `${W.groom} and ${W.bride}`));
   // Framed portrait for wide screens (CSS hides it on phones)
   const portrait = document.createElement("figure");
   portrait.className = "hero-portrait";
@@ -38,7 +38,10 @@
   const track = $(".gallery-track");
   W.photos.gallery.forEach(src => {
     const f = document.createElement("figure");
-    f.append(img(src));
+    const im = img(src);
+    const fit = () => { if (im.naturalWidth > im.naturalHeight) { f.classList.add("wide"); window.ScrollTrigger?.refresh(); } };
+    if (im.complete) fit(); else im.addEventListener("load", fit);
+    f.append(im);
     track.append(f);
   });
 
@@ -61,7 +64,7 @@
         <div class="cele-visual">
           ${e.slug === "wedding" ? Celebrate.mandala() : ""}
           <div class="tilt">
-            <figure class="art art-${e.slug}"><img src="${e.art}" alt="${W.bride} and ${W.groom} at the ${e.name}" loading="lazy"><span class="shine"></span></figure>
+            <figure class="art art-${e.slug}"><img src="${e.art}" alt="${W.groom} and ${W.bride} at the ${e.name}" loading="lazy"><span class="shine"></span></figure>
           </div>
           ${e.slug === "wedding" ? Celebrate.diyas(5) : ""}
         </div>
@@ -73,8 +76,8 @@
           <p class="cele-about">${e.about}</p>
           <ul class="cele-expect">${e.expect.map(x =>
             `<li><span class="ico">${x.icon}</span><div><strong>${x.title}</strong><span>${x.text}</span></div></li>`).join("")}</ul>
-          <div class="cele-dress"><span>Dress code</span><p>${e.dress}</p>
-            <div class="swatches">${e.palette.map(c => `<i style="background:${c}"></i>`).join("")}</div></div>
+          ${e.dress ? `<div class="cele-dress"><span>Dress code</span><p>${e.dress}</p>
+            <div class="swatches">${e.palette.map(c => `<i style="background:${c}"></i>`).join("")}</div></div>` : ""}
           <div class="cele-actions">
             <a class="btn solid" href="${e.page}">Explore the ${e.name} →</a>
             <a class="btn" href="${Celebrate.gcal(e, W)}" target="_blank" rel="noopener">Add to Calendar</a>

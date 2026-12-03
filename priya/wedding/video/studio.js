@@ -131,7 +131,7 @@
     ctx.fillStyle = "#070505"; ctx.fillRect(0, 0, cv.width, cv.height);
     goldDust(t, ramp(t, 0, 1.5));
     text(W.intro.toUpperCase(), 0.47, { font: "sans", size: 26, spacing: 10, alpha: inOut(t, 0.6, 4.5, 1), gold: true });
-    text(W.bride[0] + " ♥ " + W.groom[0], 0.54, { font: "script", size: 90, alpha: inOut(t, 1.4, 4.5, 1), gold: true, rise: 30 });
+    text(W.groom[0] + " ♥ " + W.bride[0], 0.54, { font: "script", size: 90, alpha: inOut(t, 1.4, 4.5, 1), gold: true, rise: 30 });
   }});
 
   S.push({ d: 7, draw(t) {                                     // 2 · names over hero shot
@@ -140,9 +140,9 @@
     shade(0.35); edges(0.65); bars(ramp(t, 0, 1.2));
     const k = (a) => ramp(t, a, a + 1.4);
     // names sit in the upper third so the couple's faces stay visible
-    text(W.bride, 0.17, { font: "script", size: 170, gold: true, alpha: k(0.8), blur: 14 * (1 - k(0.8)), rise: 40 });
+    text(W.groom, 0.17, { font: "script", size: 170, gold: true, alpha: k(0.8), blur: 14 * (1 - k(0.8)), rise: 40 });
     text("&", 0.235, { font: "script", size: 90, gold: true, alpha: k(1.5) });
-    text(W.groom, 0.30, { font: "script", size: 170, gold: true, alpha: k(2.1), blur: 14 * (1 - k(2.1)), rise: 40 });
+    text(W.bride, 0.30, { font: "script", size: 170, gold: true, alpha: k(2.1), blur: 14 * (1 - k(2.1)), rise: 40 });
     text("ARE GETTING MARRIED", 0.87, { font: "sans", size: 26, spacing: 12, alpha: k(3.4) });
   }});
 
@@ -262,7 +262,7 @@
       const blob = new Blob(chunks, { type });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `${W.bride}-${W.groom}-invite.${type.includes("mp4") ? "mp4" : "webm"}`.toLowerCase();
+      a.download = `${W.groom}-${W.bride}-invite.${type.includes("mp4") ? "mp4" : "webm"}`.toLowerCase();
       a.click();
       $("status").textContent = `Done: ${(blob.size / 1e6).toFixed(1)} MB saved.`;
       $("export").disabled = false;
